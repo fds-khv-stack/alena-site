@@ -36,12 +36,13 @@
   .h-cta:hover{background:var(--accent);border-color:var(--accent)}
 
   /* hero */
-  .hero{position:relative;min-height:calc(100svh - 64px);display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
-  .hero-bg{position:absolute;inset:0;background:url(../../assets/hero-skates.webp) center 22%/cover no-repeat;transform:scale(1.02)}
-  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,12,.82) 0%,rgba(11,11,12,.25) 32%,rgba(11,11,12,.9) 100%)}
-  .hero-in{position:relative;z-index:2;padding-bottom:28px}
+  .hero{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);min-height:calc(100svh - 64px);overflow:hidden}
+  .hero-bg{position:relative;grid-column:2;grid-row:1;background:url(../../assets/hero-skates.webp) 50% 18%/cover no-repeat}
+  .hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,12,.8) 0%,rgba(11,11,12,.15) 20%,rgba(11,11,12,0) 40%),linear-gradient(90deg,rgba(11,11,12,.55) 0%,rgba(11,11,12,0) 34%,rgba(11,11,12,.35) 100%);pointer-events:none}
+  
+  .hero-in{grid-column:1;grid-row:1;position:relative;z-index:2;align-self:end;padding-top:84px;padding-bottom:22px}
   .kicker{color:var(--accent);font-weight:500;margin-bottom:26px}
-  h1{font-family:var(--display);font-weight:400;font-size:clamp(76px,15vw,230px);line-height:.86;letter-spacing:.005em}
+  h1{font-family:var(--display);font-weight:400;font-size:clamp(58px,10.6vw,150px);line-height:.86;letter-spacing:.005em}
   h1 span{display:block}
   h1 .thin{color:transparent;-webkit-text-stroke:1px var(--fg);letter-spacing:.01em}
   .hero-sub{display:flex;justify-content:space-between;gap:24px;align-items:flex-end;margin-top:28px;flex-wrap:wrap}
@@ -135,6 +136,9 @@
   .sticky a:hover{background:#fff;color:var(--accent)}
 
   @media (max-width:900px){
+    .hero{display:block;min-height:0}
+    .hero-bg{height:56svh;background-position:50% 22%}
+    .hero-in{padding-top:20px;padding-bottom:88px}
     nav{display:flex;order:10;width:100%;overflow-x:auto;gap:18px;padding:2px 0 4px}
     nav a{white-space:nowrap}
     .h-in{flex-wrap:wrap;row-gap:4px}
