@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<title>Вариант 2 · Тёмный зал — Алёна Иванова</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Golos+Text:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+  :root{
+    --bg:#0B0B0C; --panel:#131315; --fg:#F2EDE4; --dim:#8E877C; --accent:#D0402F; --line:rgba(242,237,228,.16);
+    --display:"Bebas Neue", Impact, sans-serif;
+    --sans:"Golos Text", -apple-system, "Segoe UI", sans-serif;
+    --mono:"JetBrains Mono", ui-monospace, monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:64px}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 26px}
+  .mono{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+  .dim{color:var(--dim)}
+
+  header{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s;padding:16px 0}
+  header.solid{background:rgba(11,11,12,.92);border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}
+  .h-in{display:flex;align-items:center;gap:26px}
+  .logo{font-family:var(--display);font-size:24px;letter-spacing:.06em}
+  nav{margin-left:auto;display:flex;gap:24px}
+  nav a{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#EDE6DA;text-shadow:0 1px 10px rgba(0,0,0,.7)}
+  nav a:hover{color:var(--fg)}
+  .h-cta{border:1px solid var(--fg);padding:9px 18px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+  .h-cta:hover{background:var(--accent);border-color:var(--accent)}
+
+  /* hero */
+  .hero{position:relative;min-height:calc(100svh - 64px);display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+  .hero-bg{position:absolute;inset:0;background:url(../../assets/hero-skates.webp) center 22%/cover no-repeat;transform:scale(1.02)}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,12,.82) 0%,rgba(11,11,12,.25) 32%,rgba(11,11,12,.9) 100%)}
+  .hero-in{position:relative;z-index:2;padding-bottom:28px}
+  .kicker{color:var(--accent);font-weight:500;margin-bottom:26px}
+  h1{font-family:var(--display);font-weight:400;font-size:clamp(76px,15vw,230px);line-height:.86;letter-spacing:.005em}
+  h1 span{display:block}
+  h1 .thin{color:transparent;-webkit-text-stroke:1px var(--fg);letter-spacing:.01em}
+  .hero-sub{display:flex;justify-content:space-between;gap:24px;align-items:flex-end;margin-top:28px;flex-wrap:wrap}
+  .hero-sub p{max-width:46ch;font-size:17px;color:#D8D0C4}
+  .btns{display:flex;gap:10px;flex-wrap:wrap}
+  .btn{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:15px 22px;border:1px solid var(--fg);transition:.25s}
+  .btn-hot{background:var(--accent);border-color:var(--accent)}
+  .btn:hover{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+  .btn-hot:hover{background:#fff}
+  .hero-stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);margin-top:34px}
+  .hero-stats div{padding:16px 0 8px}
+  .hero-stats b{font-family:var(--display);font-weight:400;font-size:44px;line-height:1;letter-spacing:.01em}
+  .hero-stats span{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-top:4px}
+
+  .ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:12px 0;background:var(--panel)}
+  .ticker > div{display:inline-flex;gap:34px;font-family:var(--display);font-size:26px;letter-spacing:.04em;animation:tick 28s linear infinite}
+  .ticker i{color:var(--accent);font-style:normal}
+  @keyframes tick{to{transform:translateX(-50%)}}
+
+  section{padding:86px 0}
+  .tag-row{display:flex;align-items:center;gap:14px;color:var(--dim);margin-bottom:26px}
+  .tag-row::after{content:"";flex:1;height:1px;background:var(--line)}
+  h2{font-family:var(--display);font-weight:400;font-size:clamp(52px,8vw,132px);line-height:.88;letter-spacing:.01em;margin-bottom:28px}
+  h2 em{font-style:normal;color:var(--accent)}
+
+  .approach{display:grid;grid-template-columns:1.2fr 1fr;gap:50px;align-items:start}
+  .approach p{font-size:19px;color:#D8D0C4;max-width:52ch}
+  .approach p + p{margin-top:18px}
+  .num-list{border-top:1px solid var(--line)}
+  .num-list div{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding:16px 0}
+  .num-list b{font-family:var(--display);font-weight:400;font-size:54px;line-height:1}
+  .num-list span{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+
+  /* cases */
+  .case{display:grid;grid-template-columns:70px 200px 1fr auto;gap:22px;align-items:center;border-top:1px solid var(--line);padding:18px 0;transition:padding .3s}
+  .case:last-child{border-bottom:1px solid var(--line)}
+  .case .n{font-family:var(--mono);font-size:12px;color:var(--dim)}
+  .case .thumb{overflow:hidden;aspect-ratio:4/3}
+  .case .thumb img{width:100%;height:100%;object-fit:cover;filter:grayscale(.35) contrast(1.05);transition:.6s cubic-bezier(.16,1,.3,1)}
+  .case:hover .thumb img{filter:none;transform:scale(1.05)}
+  .case h3{font-family:var(--display);font-weight:400;font-size:clamp(34px,4vw,60px);line-height:.95;letter-spacing:.01em}
+  .case .desc{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--dim);text-transform:uppercase;margin-top:6px}
+  .case .go{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line);padding:10px 14px;white-space:nowrap}
+  .case:hover .go{border-color:var(--accent);color:var(--accent)}
+
+  /* reels */
+  .reels{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .reel{position:relative;overflow:hidden;background:#000;aspect-ratio:9/16}
+  .reel img{width:100%;height:100%;object-fit:cover;transition:.7s cubic-bezier(.16,1,.3,1)}
+  .reel:hover img{transform:scale(1.06)}
+  .reel .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:72px;height:72px;border-radius:50%;border:1px solid rgba(255,255,255,.7);display:grid;place-items:center;backdrop-filter:blur(4px);transition:.3s}
+  .reel:hover .play{background:var(--accent);border-color:var(--accent)}
+  .reel .play::after{content:"";border-left:16px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}
+  .reel .cap{position:absolute;left:0;right:0;bottom:0;padding:16px;background:linear-gradient(transparent,rgba(0,0,0,.82));display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+  .reel .cap b{font-family:var(--display);font-weight:400;font-size:26px;letter-spacing:.02em;line-height:1}
+  .reel .cap span{font-family:var(--mono);font-size:10px;color:#C9C1B5;letter-spacing:.08em}
+
+  /* pricing */
+  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .plan{border:1px solid var(--line);background:var(--panel);padding:26px 22px 22px;display:flex;flex-direction:column;min-height:330px;transition:.3s;min-width:0}
+  .plan:hover{border-color:var(--fg)}
+  .plan .wk{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+  .plan h3{font-family:var(--display);font-weight:400;font-size:clamp(30px,3.4vw,44px);line-height:1;letter-spacing:.02em;margin:10px 0 8px;overflow-wrap:break-word}
+  .plan p{color:#BDB5A9;font-size:15px;flex:1}
+  .plan .price{font-family:var(--display);font-weight:400;font-size:52px;line-height:1;margin-top:18px}
+  .plan .price small{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--dim)}
+  .plan .btn{margin-top:14px;text-align:center}
+  .plan.hot{border-color:var(--accent);position:relative}
+  .plan.hot::before{content:"ВЫБИРАЮТ ЧАЩЕ";position:absolute;top:-1px;right:-1px;background:var(--accent);font-family:var(--mono);font-size:10px;letter-spacing:.1em;padding:5px 9px}
+  .montage{display:flex;justify-content:space-between;gap:20px;align-items:center;border-top:1px solid var(--line);margin-top:22px;padding-top:20px;flex-wrap:wrap}
+  .montage b{font-family:var(--display);font-weight:400;font-size:38px;letter-spacing:.02em}
+
+  details{border-bottom:1px solid var(--line)}
+  details summary{list-style:none;display:flex;justify-content:space-between;gap:18px;padding:20px 0;font-size:18px;cursor:pointer}
+  details summary::-webkit-details-marker{display:none}
+  details summary::after{content:"+";font-family:var(--mono);color:var(--accent)}
+  details[open] summary::after{content:"−"}
+  details p{padding:0 0 20px;color:#BDB5A9;max-width:62ch}
+
+  .contact{padding:110px 0 90px}
+  .contact a.big{display:block;font-family:var(--display);font-size:clamp(64px,11vw,180px);line-height:.9;letter-spacing:.01em;border-bottom:2px solid var(--accent);padding-bottom:10px;transition:.3s}
+  .contact a.big:hover{color:var(--accent)}
+  .contact .links{display:flex;gap:22px;margin-top:26px;flex-wrap:wrap}
+
+  footer{border-top:1px solid var(--line);padding:22px 0 30px}
+  .f-in{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:var(--dim)}
+
+  .sticky{position:fixed;left:0;right:0;bottom:0;z-index:45;background:var(--accent);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 26px;color:#fff}
+  .sticky span{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+  .sticky a{border:1px solid #fff;padding:9px 16px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+  .sticky a:hover{background:#fff;color:var(--accent)}
+
+  @media (max-width:900px){
+    nav{display:flex;order:10;width:100%;overflow-x:auto;gap:18px;padding:2px 0 4px}
+    nav a{white-space:nowrap}
+    .h-in{flex-wrap:wrap;row-gap:4px}
+    .approach{grid-template-columns:1fr}
+    .plans{grid-template-columns:1fr}
+    .plan h3{font-size:34px}
+    .plan{min-width:0}
+    .case h3{word-break:break-word}
+    .case{grid-template-columns:44px 1fr;gap:14px}
+    .case .thumb{grid-column:1/3;order:3;aspect-ratio:16/10}
+    .case .go{display:none}
+    .reels{grid-template-columns:1fr}
+    .hero-stats{grid-template-columns:1fr 1fr}
+    .sticky span{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header id="hd">
+  <div class="wrap h-in">
+    <a class="logo" href="#top">АЛЁНА ИВАНОВА</a>
+    <nav><a href="#cases">Кейсы</a><a href="#reels">Рилы</a><a href="#plans">Тарифы</a><a href="#faq">FAQ</a></nav>
+    <a class="h-cta" href="#contact">Написать</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" style="padding:0">
+    <div class="hero-bg" role="img" aria-label="Алёна на зимней съёмке у бассейна"></div>
+    <div class="hero-in wrap">
+      <div class="mono kicker">Хабаровск · онлайн · 2026</div>
+      <h1><span>ТЕЛО</span><span class="thin">ЭТО</span><span>ПРОЕКТ</span></h1>
+      <div class="hero-sub">
+        <p>Днём — IT, вечером — зал и танцпол, между делом — монтажка. Онлайн-ведение до результата и reels, которые досматривают до конца.</p>
+        <div class="btns">
+          <a class="btn btn-hot" href="#plans">Забрать формат</a>
+          <a class="btn" href="#cases">Кейсы</a>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div><b>8–12</b><span>недель цикл</span></div>
+        <div><b>0</b><span>запретов</span></div>
+        <div><b>1</b><span>созвон в неделю</span></div>
+        <div><b>24/7</b><span>чат в Telegram</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true">
+    <div>СИЛА <i>·</i> ТЕХНИКА <i>·</i> РИТМ <i>·</i> МОНТАЖ <i>·</i> ТЕЛО <i>·</i> ДИСЦИПЛИНА <i>·</i> ЛЁГКОСТЬ <i>·</i> СИЛА <i>·</i> ТЕХНИКА <i>·</i> РИТМ <i>·</i> МОНТАЖ <i>·</i> ТЕЛО <i>·</i> ДИСЦИПЛИНА <i>·</i> ЛЁГКОСТЬ <i>·</i></div>
+  </div>
+
+  <section id="approach">
+    <div class="wrap">
+      <div class="tag-row mono">01 — Подход</div>
+      <h2>БЕЗ ЗАПРЕТОВ.<br><em>С РАСЧЁТОМ.</em></h2>
+      <div class="approach">
+        <div>
+          <p>Жёсткие диеты ломаются на третьей неделе — я видела это много раз. Поэтому мы не запрещаем еду, а считаем: белок, шаги, сон, восстановление.</p>
+          <p>Работаю с теми, кто устал начинать заново. Ведение — это не мотивация, а система: план на неделю, разбор техники по видео и корректировка по факту.</p>
+        </div>
+        <div class="num-list">
+          <div><b>8–12</b><span>недель цикл</span></div>
+          <div><b>0</b><span>запрещённых продуктов</span></div>
+          <div><b>1</b><span>созвон в неделю</span></div>
+          <div><b>3</b><span>тренировки по 50–60 мин</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cases" style="padding-top:0">
+    <div class="wrap">
+      <div class="tag-row mono">02 — Избранное · 2025–2026</div>
+      <a class="case" href="https://www.instagram.com/alena.ivanova.gym/" target="_blank" rel="noopener">
+        <span class="n">01</span>
+        <span class="thumb"><img src="../../assets/case-1.webp" alt="Конкурс красоты «Ты уникальная»"></span>
+        <span><h3>ТЫ УНИКАЛЬНАЯ</h3><div class="desc">Event · серия reels · Solovikaraoke</div></span>
+        <span class="go">Открыть ↗</span>
+      </a>
+      <a class="case" href="https://www.instagram.com/alena.ivanova.gym/" target="_blank" rel="noopener">
+        <span class="n">02</span>
+        <span class="thumb"><img src="../../assets/case-2.webp" alt="Обложка IQ Boutique"></span>
+        <span><h3>IQ BOUTIQUE</h3><div class="desc">Fashion · обложка + рилс + NFC</div></span>
+        <span class="go">Открыть ↗</span>
+      </a>
+      <a class="case" href="https://www.instagram.com/alena.ivanova.gym/" target="_blank" rel="noopener">
+        <span class="n">03</span>
+        <span class="thumb"><img src="../../assets/case-3.webp" alt="DDX Fitness, конкурс «Подниму сотку»"></span>
+        <span><h3>DDX FITNESS</h3><div class="desc">Sport · конкурс «Подниму сотку»</div></span>
+        <span class="go">Открыть ↗</span>
+      </a>
+    </div>
+  </section>
+
+  <section id="reels" style="padding-top:0">
+    <div class="wrap">
+      <div class="tag-row mono">03 — Монтаж · снимаю, режу, крашу</div>
+      <div class="reels">
+        <a class="reel" href="https://www.instagram.com/alena.ivanova.gym/" target="_blank" rel="noopener">
+          <img src="../../assets/reel-1.webp" alt="Reel 01 — Тренд на 0,5 сек"><span class="play"></span>
+          <span class="cap"><b>ТРЕНД НА 0,5 СЕК</b><span>00:12 · СЪЁМКА</span></span>
+        </a>
+        <a class="reel" href="https://www.instagram.com/alena.ivanova.gym/" target="_blank" rel="noopener">
+          <img src="../../assets/reel-2.webp" alt="Reel 02 — POV: отпуск"><span class="play"></span>
+          <span class="cap"><b>POV: ОТПУСК</b><span>00:09 · МОНТАЖ</span></span>
+        </a>
+        <a class="reel" href="https://www.instagram.com/alena.ivanova.gym/" target="_blank" rel="noopener">
+          <img src="../../assets/reel-3.webp" alt="Reel 03 — Смена картинки"><span class="play"></span>
+          <span class="cap"><b>СМЕНА КАРТИНКИ</b><span>00:11 · СЪЁМКА</span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="plans" style="padding-top:0">
+    <div class="wrap">
+      <div class="tag-row mono">04 — Форматы</div>
+      <h2>ФОРМАТЫ</h2>
+      <div class="plans">
+        <div class="plan">
+          <span class="wk">4 недели</span>
+          <h3>СТАРТ</h3>
+          <p>Программа тренировок, разбор техники, чат.</p>
+          <div class="price">6 900 <small>₽</small></div>
+          <a class="btn" href="https://t.me/alenaIvanova_gym">Написать</a>
+        </div>
+        <div class="plan hot">
+          <span class="wk">8 недель</span>
+          <h3>ВЕДЕНИЕ</h3>
+          <p>Всё из «Старт» + питание + созвон раз в неделю.</p>
+          <div class="price">12 900 <small>₽</small></div>
+          <a class="btn btn-hot" href="https://t.me/alenaIvanova_gym">Написать</a>
+        </div>
+        <div class="plan">
+          <span class="wk">12 недель</span>
+          <h3>НАСТАВНИЧЕСТВО</h3>
+          <p>Всё + связь каждый день + 2 созвона в неделю.</p>
+          <div class="price">21 900 <small>₽</small></div>
+          <a class="btn" href="https://t.me/alenaIvanova_gym">Написать</a>
+        </div>
+      </div>
+      <div class="montage">
+        <div><div class="mono dim">Монтаж reels</div><b>3 000 ₽ · пакет из 4 — 9 900 ₽</b></div>
+        <a class="btn" href="https://t.me/alenaIvanova_gym">Обсудить ролик</a>
+      </div>
+      <p class="mono dim" style="margin-top:18px">Пример тарифов · точную цену скажу после заявки</p>
+    </div>
+  </section>
+
+  <section id="faq" style="padding-top:0">
+    <div class="wrap">
+      <div class="tag-row mono">05 — FAQ</div>
+      <details><summary>Нужен ли зал?</summary><p>Нет. Программа собирается под то, что есть: зал, дом, улица, пара гантелей.</p></details>
+      <details><summary>Я никогда не тренировалась — можно?</summary><p>Да, это самый частый старт. Первые две недели — техника и привычка, а не рекорды.</p></details>
+      <details><summary>Сколько времени в неделю?</summary><p>Три тренировки по 50–60 минут и шаги. Больше — не значит быстрее.</p></details>
+      <details><summary>Как устроен монтаж?</summary><p>Присылаете сырьё — отдаю готовый ролик с цветокором и звуком. Одна правка в комплекте.</p></details>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="mono kicker">Первый шаг</div>
+      <a class="big" href="https://t.me/alenaIvanova_gym" target="_blank" rel="noopener">НАПИШИ В ТЕЛЕГРАМ</a>
+      <div class="links mono">
+        <a href="https://www.instagram.com/alena.ivanova.gym/" target="_blank" rel="noopener">Instagram ↗</a>
+        <a href="https://www.tiktok.com/@alena.ivanova.gym" target="_blank" rel="noopener">TikTok ↗</a>
+        <a href="https://vk.com/alenaivanovafit" target="_blank" rel="noopener">VK ↗</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap f-in mono">
+    <span>© 2026 Алёна Иванова</span><span>Хабаровск · +10 UTC</span><span>Вариант 2 · «Тёмный зал»</span>
+  </div>
+</footer>
+
+<div class="sticky">
+  <span>Онлайн-ведение · 8–12 недель · без запретов</span>
+  <a href="https://t.me/alenaIvanova_gym" target="_blank" rel="noopener">Написать в Telegram</a>
+</div>
+
+<script>
+const hd = document.getElementById("hd");
+addEventListener("scroll", () => hd.classList.toggle("solid", scrollY > 60), {passive:true});
+</script>
+</body>
+</html>

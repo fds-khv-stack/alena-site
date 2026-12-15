@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<title>Вариант 3 · Сетка-портфолио — Алёна Иванова</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+  :root{
+    --bg:#F4F2EC; --ink:#111110; --muted:#6E6A61; --line:#D8D3C7; --lime:#D8FF3E; --card:#FBFAF6;
+    --sans:"Inter Tight", -apple-system, "Segoe UI", sans-serif;
+    --mono:"JetBrains Mono", ui-monospace, monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.45;-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+  .wrap{max-width:1320px;margin:0 auto;padding:0 26px}
+  .mono{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+  .muted{color:var(--muted)}
+
+  header{border-bottom:1px solid var(--line);background:rgba(244,242,236,.92);backdrop-filter:blur(8px);position:sticky;top:0;z-index:30}
+  .h-in{display:flex;align-items:center;height:62px;gap:24px}
+  .logo{font-weight:900;letter-spacing:-.02em;font-size:18px}
+  .logo i{font-style:normal;background:var(--lime);padding:0 5px}
+  nav{margin-left:auto;display:flex;gap:20px}
+  nav a{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  nav a:hover{color:var(--ink)}
+  .h-cta{background:var(--ink);color:#fff;padding:10px 16px;font-size:13px;font-weight:500}
+  .h-cta:hover{background:var(--lime);color:var(--ink)}
+
+  /* intro */
+  .intro{padding-top:54px;padding-bottom:34px;display:grid;grid-template-columns:1.5fr 1fr;gap:40px;align-items:end}
+  h1{font-weight:900;font-size:clamp(44px,6.4vw,96px);line-height:.92;letter-spacing:-.045em}
+  h1 span{background:var(--lime);padding:0 6px}
+  .intro p{max-width:40ch;font-size:17px;color:#3a3730}
+  .intro .meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+  .meta span{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+
+  /* strip */
+  .strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:40px}
+  .strip figure{position:relative;aspect-ratio:4/5;overflow:hidden;background:#ddd}
+  .strip img{width:100%;height:100%;object-fit:cover;transition:.6s cubic-bezier(.16,1,.3,1)}
+  .strip figure:hover img{transform:scale(1.05)}
+  .strip figcaption{position:absolute;left:8px;bottom:8px;background:var(--ink);color:#fff;font-family:var(--mono);font-size:10px;letter-spacing:.06em;padding:4px 7px;opacity:0;transition:.3s}
+  .strip figure:hover figcaption{opacity:1}
+
+  /* filters + grid */
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;align-items:center}
+  .chip{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line);padding:9px 13px;border-radius:999px;transition:.2s}
+  .chip:hover{border-color:var(--ink)}
+  .chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .chip b{font-weight:500;opacity:.5;margin-left:4px}
+  .count{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--muted)}
+
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .card{position:relative;background:var(--card);border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column;transition:opacity .25s, transform .25s}
+  .card.hide{display:none}
+  .card img{width:100%;aspect-ratio:4/5;object-fit:cover;transition:.6s cubic-bezier(.16,1,.3,1)}
+  .card.wide{grid-column:span 2}
+  .card.wide img{aspect-ratio:16/10}
+  .card:hover img{transform:scale(1.04)}
+  .card .body{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:12px 14px 14px}
+  .card h3{font-size:19px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+  .card .sub{font-family:var(--mono);font-size:10.5px;color:var(--muted);letter-spacing:.06em;margin-top:5px;text-transform:uppercase}
+  .card .tag{position:absolute;top:10px;left:10px;background:var(--lime);font-family:var(--mono);font-size:10px;letter-spacing:.08em;padding:4px 7px;text-transform:uppercase}
+  .card .arrow{font-family:var(--mono);font-size:16px;color:var(--muted)}
+
+  /* services */
+  .svc{padding-top:64px;padding-bottom:10px}
+  .svc h2{font-weight:900;font-size:clamp(32px,4.4vw,60px);letter-spacing:-.04em;line-height:.95;margin-bottom:24px}
+  .price-list{border-top:1px solid var(--ink)}
+  .price-row{display:grid;grid-template-columns:150px 1fr auto auto;gap:18px;align-items:center;border-bottom:1px solid var(--line);padding:16px 0}
+  .price-row .wk{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .price-row .name{font-size:20px;font-weight:700;letter-spacing:-.02em}
+  .price-row .desc{font-size:14px;color:var(--muted);max-width:46ch}
+  .price-row .cost{font-weight:900;font-size:22px;letter-spacing:-.03em;white-space:nowrap}
+  .price-row .cta{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid var(--ink);padding-bottom:2px}
+  .price-row .cta:hover{background:var(--lime)}
+
+  /* about */
+  .about{display:grid;grid-template-columns:1fr 1fr;gap:40px;padding-top:64px;padding-bottom:64px;align-items:start}
+  .about p{font-size:18px;color:#33312c;max-width:52ch}
+  .about p + p{margin-top:14px}
+  .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .fact{border:1px solid var(--line);padding:16px;background:var(--card)}
+  .fact b{display:block;font-weight:900;font-size:40px;letter-spacing:-.04em;line-height:1}
+  .fact span{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+
+  /* faq */
+  .faq{padding-top:0;padding-bottom:60px}
+  details{border-bottom:1px solid var(--line)}
+  details:first-of-type{border-top:1px solid var(--ink)}
+  details summary{list-style:none;display:flex;justify-content:space-between;gap:16px;padding:18px 0;font-size:18px;font-weight:500;cursor:pointer}
+  details summary::-webkit-details-marker{display:none}
+  details summary::after{content:"+";font-family:var(--mono);color:var(--muted)}
+  details[open] summary::after{content:"−"}
+  details p{padding:0 0 20px;color:#4a463d;max-width:62ch}
+
+  /* contact strip */
+  .contact{background:var(--ink);color:#F4F2EC;padding:58px 0}
+  .contact h2{font-weight:900;font-size:clamp(36px,5.6vw,84px);line-height:.92;letter-spacing:-.04em}
+  .contact h2 span{color:var(--lime)}
+  .contact .row{display:flex;justify-content:space-between;gap:20px;align-items:end;flex-wrap:wrap;margin-top:26px}
+  .contact a.btn{display:inline-block;background:var(--lime);color:var(--ink);font-weight:700;padding:14px 22px;font-size:15px}
+  .contact a.btn:hover{background:#fff}
+  .contact .soc{display:flex;gap:18px;flex-wrap:wrap}
+  .contact .soc a{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid rgba(244,242,236,.4);padding-bottom:3px}
+  .contact .soc a:hover{border-color:var(--lime);color:var(--lime)}
+
+  footer{padding:22px 0 28px}
+  .f-in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--muted)}
+
+  @media (max-width:1000px){
+    .intro,.about{grid-template-columns:minmax(0,1fr)}
+    .grid{grid-template-columns:1fr 1fr}
+    .card.wide{grid-column:span 2}
+    nav{display:flex;order:10;width:100%;overflow-x:auto;gap:18px;padding:2px 0 4px}
+    nav a{white-space:nowrap}
+    .h-in{height:auto;flex-wrap:wrap;row-gap:6px;padding-top:10px;padding-bottom:10px}
+  }
+  @media (max-width:640px){
+    .grid{grid-template-columns:1fr}
+    .card.wide{grid-column:span 1}
+    .strip{grid-template-columns:1fr 1fr}
+    .price-row{grid-template-columns:1fr auto;gap:4px}
+    .price-row .wk,.price-row .desc{display:none}
+    .price-row .cta{grid-column:1/3}
+    .facts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+    .fact{min-width:0}
+    .fact span{overflow-wrap:anywhere}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap h-in">
+    <a class="logo" href="#top">АЛЁНА <i>ИВАНОВА</i></a>
+    <nav><a href="#works">Работы</a><a href="#prices">Цены</a><a href="#about">Обо мне</a><a href="#faq">FAQ</a></nav>
+    <a class="h-cta" href="https://t.me/alenaIvanova_gym">Написать</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="wrap intro">
+    <div>
+      <h1>Тело — это <span>проект</span>.<br>Видео — тоже.</h1>
+      <div class="meta mono"><span>Хабаровск · онлайн</span><span>Ведение 8–12 недель</span><span>Монтаж reels</span></div>
+    </div>
+    <p>Онлайн-ведение без запретов и съёмка/монтаж reels для брендов и событий. Ниже — работы, формат и цены.</p>
+  </section>
+
+  <section class="wrap">
+    <div class="strip">
+      <figure><img src="../../assets/hero.webp" alt="Зима, крупный портрет"><figcaption>Портрет</figcaption></figure>
+      <figure><img src="../../assets/hero-skates.webp" alt="Снег, во весь рост"><figcaption>Съёмка</figcaption></figure>
+      <figure><img src="../../assets/hero-ski.webp" alt="Снег по грудь"><figcaption>Кадр</figcaption></figure>
+      <figure><img src="../../assets/hero-city.webp" alt="Чёрно-белый городской портрет"><figcaption>Город</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="wrap" id="works">
+    <div class="filters" role="tablist" aria-label="Фильтр работ">
+      <button class="chip on" data-f="all">Всё</button>
+      <button class="chip" data-f="event">Event</button>
+      <button class="chip" data-f="fashion">Fashion</button>
+      <button class="chip" data-f="sport">Sport</button>
+      <button class="chip" data-f="reels">Reels</button>
+      <button class="chip" data-f="gym">Ведение</button>
+      <span class="count mono" id="count"></span>
+    </div>
+
+    <div class="grid" id="grid">
+      <a class="card" data-cat="event" href="https://www.instagram.com/alena.ivanova.gym/" target="_blank" rel="noopener">
+        <span class="tag">Event</span>
+        <img src="../../assets/case-1.webp" alt="Конкурс «Ты уникальная»">
+        <div class="body"><div><h3>Ты уникальная</h3><div class="sub">Конкурс красоты · серия reels</div></div><span class="arrow">↗</span></div>
+      </a>
+      <a class="card" data-cat="fashion" href="https://www.instagram.com/alena.ivanova.gym/" target="_blank" rel="noopener">
+        <span class="tag">Fashion</span>
+        <img src="../../assets/case-2.webp" alt="Обложка IQ Boutique">
+        <div class="body"><div><h3>IQ Boutique</h3><div class="sub">Обложка + рилс + NFC-метка</div></div><span class="arrow">↗</span></div>
+      </a>
+      <a class="card" data-cat="sport" href="https://www.instagram.com/alena.ivanova.gym/" target="_blank" rel="noopener">
+        <span class="tag">Sport</span>
+        <img src="../../assets/case-3.webp" alt="DDX Fitness">
+        <div class="body"><div><h3>DDX Fitness</h3><div class="sub">Конкурс «Подниму сотку»</div></div><span class="arrow">↗</span></div>
+      </a>
+      <a class="card" data-cat="reels" href="https://www.instagram.com/alena.ivanova.gym/" target="_blank" rel="noopener">
+        <span class="tag">Reels</span>
+        <img src="../../assets/reel-1.webp" alt="Reel 01">
+        <div class="body"><div><h3>Тренд на 0,5 сек</h3><div class="sub">Съёмка · монтаж · 00:12</div></div><span class="arrow">▶</span></div>
+      </a>
+      <a class="card wide" data-cat="gym" href="https://t.me/alenaIvanova_gym" target="_blank" rel="noopener">
+        <span class="tag">Ведение</span>
+        <img src="../../assets/approach-comic.webp" alt="Комикс о подходе к тренировкам">
+        <div class="body"><div><h3>Без запретов. С расчётом.</h3><div class="sub">Онлайн-ведение · 8–12 недель</div></div><span class="arrow">↗</span></div>
+      </a>
+      <a class="card" data-cat="reels" href="https://www.instagram.com/alena.ivanova.gym/" target="_blank" rel="noopener">
+        <span class="tag">Reels</span>
+        <img src="../../assets/reel-2.webp" alt="Reel 02">
+        <div class="body"><div><h3>POV: отпуск</h3><div class="sub">Монтаж · титры · 00:09</div></div><span class="arrow">▶</span></div>
+      </a>
+      <a class="card" data-cat="reels" href="https://www.instagram.com/alena.ivanova.gym/" target="_blank" rel="noopener">
+        <span class="tag">Reels</span>
+        <img src="../../assets/reel-3.webp" alt="Reel 03">
+        <div class="body"><div><h3>Смена картинки</h3><div class="sub">Съёмка · монтаж · 00:11</div></div><span class="arrow">▶</span></div>
+      </a>
+      <a class="card" data-cat="sport" href="https://www.instagram.com/alena.ivanova.gym/" target="_blank" rel="noopener">
+        <span class="tag">Sport</span>
+        <img src="../../assets/showreel-good-morning.webp" alt="Showreel — доброе утро">
+        <div class="body"><div><h3>Showreel</h3><div class="sub">Подборка утренних кадров</div></div><span class="arrow">▶</span></div>
+      </a>
+      <a class="card" data-cat="event" href="https://www.instagram.com/alena.ivanova.gym/" target="_blank" rel="noopener">
+        <span class="tag">Event</span>
+        <img src="../../assets/band.webp" alt="Снежная полоса">
+        <div class="body"><div><h3>Снежная полоса</h3><div class="sub">Съёмка · заливка кадра</div></div><span class="arrow">↗</span></div>
+      </a>
+    </div>
+  </section>
+
+  <section class="wrap svc" id="prices">
+    <h2>Форматы и цены</h2>
+    <div class="price-list">
+      <div class="price-row">
+        <div class="wk">4 недели</div>
+        <div class="name">Старт</div>
+        <div class="desc">Программа тренировок, разбор техники, чат.</div>
+        <div class="cost">6 900 ₽</div>
+      </div>
+      <div class="price-row">
+        <div class="wk">8 недель</div>
+        <div class="name">Ведение</div>
+        <div class="desc">Всё из «Старт» + питание + созвон раз в неделю.</div>
+        <div class="cost">12 900 ₽</div>
+      </div>
+      <div class="price-row">
+        <div class="wk">12 недель</div>
+        <div class="name">Наставничество</div>
+        <div class="desc">Всё + связь каждый день + 2 созвона в неделю.</div>
+        <div class="cost">21 900 ₽</div>
+      </div>
+      <div class="price-row">
+        <div class="wk">Монтаж</div>
+        <div class="name">Reels под ключ</div>
+        <div class="desc">Ролик с цветокором и звуком · пакет из 4 — 9 900 ₽.</div>
+        <div class="cost">3 000 ₽</div>
+      </div>
+    </div>
+    <p class="mono muted" style="margin-top:14px">Пример тарифов · точную цену скажу после заявки</p>
+  </section>
+
+  <section class="wrap about" id="about">
+    <div>
+      <h2 style="font-weight:900;font-size:clamp(30px,4vw,52px);letter-spacing:-.04em;line-height:.95;margin-bottom:18px">Днём — IT,<br>вечером — зал.</h2>
+      <p>Меня зовут Алёна. Собираю фигуру мечты без жёстких диет и снимаю ролики, которые досматривают до конца.</p>
+      <p>Работаю с теми, кто устал начинать заново: план на неделю, разбор техники по видео и корректировка по факту.</p>
+      <p class="mono muted" style="margin-top:16px">Хабаровск · +10 UTC · отвечаю в течение дня</p>
+    </div>
+    <div class="facts">
+      <div class="fact"><b>8–12</b><span>недель цикл</span></div>
+      <div class="fact"><b>0</b><span>запретов</span></div>
+      <div class="fact"><b>1</b><span>созвон в неделю</span></div>
+      <div class="fact"><b>3</b><span>тренировки по 50–60 мин</span></div>
+      <div class="fact"><b>300+</b><span>постов и рилсов</span></div>
+      <div class="fact"><b>20.06</b><span>день рождения</span></div>
+    </div>
+  </section>
+
+  <section class="wrap faq" id="faq">
+    <details><summary>Нужен ли зал?</summary><p>Нет. Программа собирается под то, что есть: зал, дом, улица, пара гантелей.</p></details>
+    <details><summary>Я никогда не тренировалась — можно?</summary><p>Да, это самый частый старт. Первые две недели — техника и привычка, а не рекорды.</p></details>
+    <details><summary>Сколько времени в неделю?</summary><p>Три тренировки по 50–60 минут и шаги. Больше — не значит быстрее.</p></details>
+    <details><summary>Как устроен монтаж?</summary><p>Присылаете сырьё — отдаю готовый ролик с цветокором и звуком. Одна правка в комплекте.</p></details>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <h2>Напишите<span>.</span></h2>
+      <div class="row">
+        <a class="btn" href="https://t.me/alenaIvanova_gym" target="_blank" rel="noopener">Telegram →</a>
+        <div class="soc">
+          <a href="https://www.instagram.com/alena.ivanova.gym/" target="_blank" rel="noopener">Instagram ↗</a>
+          <a href="https://www.tiktok.com/@alena.ivanova.gym" target="_blank" rel="noopener">TikTok ↗</a>
+          <a href="https://vk.com/alenaivanovafit" target="_blank" rel="noopener">VK ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap f-in mono">
+    <span>© 2026 Алёна Иванова</span><span>Собрано в Хабаровске</span><span>Вариант 3 · «Сетка-портфолио»</span>
+  </div>
+</footer>
+
+<script>
+const chips = document.querySelectorAll(".chip");
+const cards = document.querySelectorAll(".card");
+const count = document.getElementById("count");
+function apply(f){
+  let n = 0;
+  cards.forEach(c => {
+    const show = f === "all" || c.dataset.cat === f;
+    c.classList.toggle("hide", !show);
+    if (show) n++;
+  });
+  count.textContent = n + " / " + cards.length;
+}
+chips.forEach(ch => ch.addEventListener("click", () => {
+  chips.forEach(c => c.classList.remove("on"));
+  ch.classList.add("on");
+  apply(ch.dataset.f);
+}));
+apply("all");
+</script>
+</body>
+</html>
